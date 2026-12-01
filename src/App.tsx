@@ -15,7 +15,6 @@ import {
   evaluateQuiz,
   GROUP_SPOTS_LEFT,
   GROUP_START_DATE,
-  INTERMEDIATE_OFFER_ITEMS,
 } from './data/placementTest';
 
 type Screen = 'start' | 'quiz' | 'result';
@@ -445,8 +444,8 @@ export default function App() {
               </p>
             </div>
 
-            {/* Frase personalizada conforme P2 (só Intermédio) */}
-            {evaluation.level === 'Intermédio' && evaluation.p2Feedback && (
+            {/* Frase personalizada conforme P2 */}
+            {evaluation.p2Feedback && (
               <div className="rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-6 text-center shadow-[0_8px_24px_-16px_rgba(15,61,62,0.1)]">
                 <p className="text-sm sm:text-base text-slate-700 leading-relaxed max-w-2xl mx-auto">
                   {evaluation.p2Feedback}
@@ -454,65 +453,45 @@ export default function App() {
               </div>
             )}
 
-            {/* Cartão específico de nível */}
-            {evaluation.level === 'Intermédio' ? (
-              <div className="rounded-3xl border border-slate-200/90 bg-slate-50/70 p-6 sm:p-8 text-center space-y-5">
-                <h2 className="font-display text-xl sm:text-2xl font-bold text-[#0F3D3E] text-balance">
-                  Clube da Fluência: prática guiada em grupo
-                </h2>
+            {/* Cartão da turma indicada (Iniciante ou Intermédio) */}
+            <div className="rounded-3xl border border-slate-200/90 bg-slate-50/70 p-6 sm:p-8 text-center space-y-5">
+              <h2 className="font-display text-xl sm:text-2xl font-bold text-[#0F3D3E] text-balance">
+                {evaluation.offerTitle}
+              </h2>
 
-                <ul className="max-w-lg mx-auto rounded-2xl bg-white border border-slate-200 p-5 space-y-3 text-left text-sm sm:text-base text-slate-700">
-                  {INTERMEDIATE_OFFER_ITEMS.map((item) => (
-                    <li key={item} className="flex items-start gap-2.5">
-                      <CheckCircle2 className="w-5 h-5 text-[#FF6B2B] shrink-0 mt-0.5" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                  {GROUP_START_DATE.trim() && (
-                    <li className="flex items-start gap-2.5">
-                      <CheckCircle2 className="w-5 h-5 text-[#FF6B2B] shrink-0 mt-0.5" />
-                      <span>Início: {GROUP_START_DATE.trim()}</span>
-                    </li>
-                  )}
-                  {GROUP_SPOTS_LEFT.trim() && (
-                    <li className="flex items-start gap-2.5">
-                      <CheckCircle2 className="w-5 h-5 text-[#FF6B2B] shrink-0 mt-0.5" />
-                      <span>Vagas: {GROUP_SPOTS_LEFT.trim()}</span>
-                    </li>
-                  )}
-                </ul>
+              <ul className="max-w-lg mx-auto rounded-2xl bg-white border border-slate-200 p-5 space-y-3 text-left text-sm sm:text-base text-slate-700">
+                {evaluation.offerItems.map((item) => (
+                  <li key={item} className="flex items-start gap-2.5">
+                    <CheckCircle2 className="w-5 h-5 text-[#FF6B2B] shrink-0 mt-0.5" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+                {GROUP_START_DATE.trim() && (
+                  <li className="flex items-start gap-2.5">
+                    <CheckCircle2 className="w-5 h-5 text-[#FF6B2B] shrink-0 mt-0.5" />
+                    <span>Início: {GROUP_START_DATE.trim()}</span>
+                  </li>
+                )}
+                {GROUP_SPOTS_LEFT.trim() && (
+                  <li className="flex items-start gap-2.5">
+                    <CheckCircle2 className="w-5 h-5 text-[#FF6B2B] shrink-0 mt-0.5" />
+                    <span>Vagas: {GROUP_SPOTS_LEFT.trim()}</span>
+                  </li>
+                )}
+              </ul>
 
-                <div className="max-w-md mx-auto pt-1">
-                  <a
-                    href={evaluation.whatsappHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full min-h-[54px] px-6 py-3.5 rounded-xl bg-[#15803D] hover:bg-[#166534] active:scale-[0.98] text-white font-semibold text-base inline-flex items-center justify-center gap-2.5 shadow-[0_10px_24px_-8px_rgba(21,128,61,0.45)] transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F3D3E]"
-                  >
-                    <MessageCircle className="w-5 h-5 shrink-0" />
-                    <span>Quero uma vaga</span>
-                  </a>
-                </div>
+              <div className="max-w-md mx-auto pt-1">
+                <a
+                  href={evaluation.whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full min-h-[54px] px-6 py-3.5 rounded-xl bg-[#15803D] hover:bg-[#166534] active:scale-[0.98] text-white font-semibold text-base inline-flex items-center justify-center gap-2.5 shadow-[0_10px_24px_-8px_rgba(21,128,61,0.45)] transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F3D3E]"
+                >
+                  <MessageCircle className="w-5 h-5 shrink-0" />
+                  <span>Quero uma vaga</span>
+                </a>
               </div>
-            ) : (
-              <div className="rounded-3xl border border-slate-200/90 bg-slate-50/70 p-6 sm:p-8 text-center space-y-5">
-                <p className="text-sm sm:text-base text-slate-700 leading-relaxed max-w-xl mx-auto">
-                  Ainda estamos a preparar um grupo para quem está a começar. Entra na lista de espera e, enquanto isso, recebes dicas e materiais grátis para ir praticando.
-                </p>
-
-                <div className="max-w-md mx-auto pt-1">
-                  <a
-                    href={evaluation.whatsappHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full min-h-[54px] px-6 py-3.5 rounded-xl bg-[#15803D] hover:bg-[#166534] active:scale-[0.98] text-white font-semibold text-base inline-flex items-center justify-center gap-2.5 shadow-[0_10px_24px_-8px_rgba(21,128,61,0.45)] transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F3D3E]"
-                  >
-                    <MessageCircle className="w-5 h-5 shrink-0" />
-                    <span>Entrar na lista de espera</span>
-                  </a>
-                </div>
-              </div>
-            )}
+            </div>
 
             {/* Rodapé do resultado */}
             <div className="text-center space-y-3 pt-2">
